@@ -175,6 +175,7 @@ body.print #stage{transform:none!important;border-radius:0;height:auto;backgroun
 body.print .slide{position:relative;opacity:1;transform:none;width:1280px;height:720px;page-break-after:always;break-after:page;overflow:hidden;background:radial-gradient(1200px 600px at 85% -10%,#1b2a66 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2a1748 0%,transparent 55%),var(--bg)}
 body.print *{transition:none!important;animation:none!important}
 body.print #ctl,body.print #cap,body.print #hint,body.print #progress,body.print #whatif,body.print #simBtns,body.print #nCtl input{display:none!important}
+@media (max-width:760px){#ctl{gap:3px;padding:4px;bottom:8px;max-width:96vw;flex-wrap:wrap;justify-content:center}#ctl button{font-size:12px;padding:6px 8px}#ctl .pos{min-width:0;font-size:11px;padding:0 4px}#hint{display:none}}
 @page{size:1280px 720px;margin:0}
 </style>
 </head>
