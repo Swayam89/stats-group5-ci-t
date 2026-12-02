@@ -5,6 +5,41 @@
 
 ---
 
+## Every term and number (learn this first)
+
+| Term | What it means | Our number |
+|---|---|---|
+| **μ (mu)** | True average of ALL customers. What we are trying to estimate | Unknown |
+| **σ (sigma)** | Spread (SD) of ALL customers | **Unknown** (that's why we use t) |
+| **n** | Sample size, how many customers we asked | **12** |
+| **x̄ (x-bar)** | Sample mean, the average of our 12. Centre of the CI | **₹1,500** |
+| **s** | Sample standard deviation, used in place of σ | **₹300** |
+| **Sample data** | The 12 spends shown on slide 1 | 1,000; 1,150; 1,150; 1,300; 1,500; 1,500; 1,550; 1,550; 1,700; 1,800; 1,900; 1,900 |
+| **Confidence level** | How sure the method is | **95%** |
+| **α (alpha)** | 1 − confidence level | **0.05** |
+| **α/2** | Area in each tail | **0.025** |
+| **df** | Degrees of freedom = n − 1 | **11** |
+| **t-distribution** | Bell curve like z but with fatter tails; depends on df; becomes z as n grows | |
+| **t\*** | Critical t-value, the safety multiplier, t(0.025, 11) | **2.201** |
+| **z\*** | Critical z-value for 95% (only when σ is known) | **1.96** |
+| **√n** | Square root of 12 | **3.464** |
+| **SE** | Standard error = s / √n, how much x̄ wobbles | 300 ÷ 3.464 = **86.60** |
+| **ME** | Margin of error = t\* × SE | 2.201 × 86.60 = **190.61** |
+| **LCL** | Lower limit = x̄ − ME | **₹1,309.39** |
+| **UCL** | Upper limit = x̄ + ME | **₹1,690.61** |
+| **95% CI** | x̄ ± ME | **(₹1,309.39, ₹1,690.61)** |
+| **CI width** | 2 × ME | **₹381.22** |
+| **Wrong z-CI** | 1,500 ± 1.96 × 86.60 = 1,500 ± 169.74 | **(₹1,330.26, ₹1,669.74)**, width ₹339.48 |
+| **Real confidence of z-CI** | With df = 11, the z interval only covers | **92.4%** (not 95%) |
+| **Excel t\*** | `=T.INV.2T(0.05, 11)` | **2.201** |
+| **Excel ME** | `=CONFIDENCE.T(0.05, 300, 12)` | **190.61** |
+| **t\* for other n** | n = 3 / 12 / 100 | **4.303 / 2.201 / 1.984** (gets closer to 1.96) |
+| **90% CI** | t\* = 1.796, ME = 155.53 | **(₹1,344.47, ₹1,655.53)**, narrower |
+| **99% CI** | t\* = 3.106, ME = 268.97 | **(₹1,231.03, ₹1,768.97)**, wider |
+| **Simulation (slide 3)** | 1,000 samples of 12, true μ = ₹1,500 | t caught μ **950/1000 = 95.0%**; z only **923/1000 = 92.3%** |
+
+---
+
 ## SWAYAM: Intro + Slide 1, Concept (about 1.5 min)
 
 > Good morning. We are Group 5, and our topic is the **confidence interval for a mean when σ is unknown**.
