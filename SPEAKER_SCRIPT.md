@@ -1,66 +1,101 @@
-# Group 5: CI for a Mean, σ Unknown (t)
+# Group 5 Script: CI for a Mean, σ Unknown (t)
 
-**The question:** 12 customers have an average monthly spend of ₹1,500 with s = ₹300. Build a 95% CI. Explain why t is needed and what would go wrong if you used z.
+**Team:** Swayam, Lakshya, Hargun. About 5 minutes in total.
+**Link:** https://about.swaybiz.in/stats-group5-ci-t/ (press **F** for fullscreen, then **→** to move step by step)
 
-**Answer:** 95% CI = **(₹1,309.39, ₹1,690.61)**
+---
 
-## How to run it
+## SWAYAM: Intro + Slide 1, Concept (about 1.5 min)
 
-Open `Group5_CI_t_Presentation.html` in Chrome (no internet needed) and press **F** for fullscreen.
+> Good morning. We are Group 5, and our topic is the **confidence interval for a mean when σ is unknown**.
+>
+> Instead of plain slides, we built an **interactive, animated presentation**. Every step builds on screen, and it can even narrate itself.
 
-| Key | What it does |
+**[→ press]** *(the 12 dots fly out of the crowd)*
+
+> Say a store wants the average monthly spend of **all** its customers. That's μ. We can't ask everyone, so we take a sample of **12 customers**. Their average is **₹1,500** and their standard deviation is **₹300**. But σ, the spread of the whole population, is unknown.
+
+**[→]** *(the t curve draws)*
+
+> When σ is unknown, we use the **t-distribution** instead of z. The blue t curve has **fatter tails**, because guessing the spread from only 12 people adds uncertainty.
+
+**[→]** *(the formula appears)*
+
+> The formula is **x̄ ± t* × s/√n**. x̄ is our centre, s/√n is the standard error, and t* is the safety multiplier from the t-table with **n − 1** degrees of freedom.
+
+**[→]** *(the slider moves by itself)*
+
+> Watch the slider. With 3 people, t* is 4.30. With 12 it's 2.20. With 100 it's 1.98, almost the same as z. **Smaller samples need a bigger multiplier.**
+
+**[→]**
+
+> So use t when σ is unknown, the sample is random, and the population is roughly normal. Lakshya will now solve our question.
+
+---
+
+## LAKSHYA: Slide 2, Worked example (about 1.5 min)
+
+**[→ to slide 2]**
+
+> Our question: 12 customers, average spend ₹1,500, s = ₹300. Find the **95% confidence interval**.
+
+**[→ press once for each step]**
+
+> **Step 1:** degrees of freedom = n − 1 = **11**.
+> **Step 2:** in the t-table, row 11, column 0.025 gives t* = **2.201**. *(the table highlights it)*
+> **Step 3:** standard error = 300 ÷ √12 = **86.60**.
+> **Step 4:** margin of error = 2.201 × 86.60 = **190.61**. Excel's CONFIDENCE.T gives the same.
+> **Step 5:** 1,500 ± 190.61, so the CI is **₹1,309 to ₹1,691**. *(the green bar stretches on the number line)*
+
+**[→]** *(the red dashed bar appears)*
+
+> If we had wrongly used z = 1.96, we'd get ₹1,330 to ₹1,670. It looks tighter, but it is **too narrow**. It's really only about **92% confident**, not 95%.
+
+**[→]**
+
+> **Business conclusion:** we're 95% confident the average customer spends ₹1,309 to ₹1,691 a month, so the store should plan prices and offers around ₹1,500.
+>
+> And it's interactive: with this **What If** button *(click it, move n)*, any number changes live. Hargun will show the exam tip.
+
+---
+
+## HARGUN: Slide 3, Exam tip + proof (about 1.5 min)
+
+**[→ to slide 3]**
+
+> The most common exam mistake is seeing "95%" and writing **1.96** automatically. That is the z-value, and it's only correct when σ is known.
+
+**[→]** *(the flowchart arrows draw)*
+
+> So always ask one question first: **do I know σ?** If yes, use z. If no, like in our case, use **t with n − 1 degrees of freedom**.
+
+**[→]**
+
+> Two more traps: degrees of freedom is **n − 1, not n**, and standard error is **s/√n, not s/n**.
+
+**[→]** *(the simulation runs)*
+
+> Here's the proof. The computer takes samples of 12 from a population where the true average is ₹1,500. It builds both intervals each time. Red lines are intervals that **missed**.
+
+**[→]** *(it runs 1,000 samples)*
+
+> After 1,000 samples, the **t intervals catch the true mean 95% of the time**, exactly as promised. The **z intervals only catch it 92%** of the time. That is what goes wrong with z.
+>
+> Thank you. We're happy to take questions.
+
+---
+
+## Q&A cheat sheet (anyone can be asked; press **Q** on the deck for flip cards)
+
+| If the teacher asks | Say |
 |---|---|
-| **P** | Auto-play: the deck animates and reads the script aloud by itself |
-| **→ / Space** | Next animation step (when you present it yourself) |
-| **←** | Go back one step |
-| **C** | Show or hide the "SAY" caption bar (your script, on screen) |
-| **V** | Voice on or off |
-| **Q** | Q&A practice cards (likely teacher questions with answers) |
-| **1 / 2 / 3** | Jump to a slide |
+| Why t, not z? | σ is unknown. s from 12 people adds uncertainty, and t's fatter tails cover it. |
+| Why n − 1? | One degree of freedom is used up estimating x̄. 12 − 1 = 11. |
+| What goes wrong with z? | (₹1,330, ₹1,670) is too narrow, only about 92% confident. |
+| What if n gets bigger? | t* shrinks toward 1.96. A large sample makes t ≈ z. |
+| What does 95% mean? | If we repeated this many times, 95% of the intervals would contain the true μ. |
+| Assumptions? | Random sample, population roughly normal (n = 12 < 30), σ unknown. |
+| 99% CI? | t* = 3.106, giving ₹1,231 to ₹1,769. Wider. |
+| How to make it narrower? | Bigger sample, lower confidence, or less variability. |
 
-Interactive parts:
-- **Slide 1:** drag the **n slider** under the curve. t* shrinks toward 1.96 as n grows.
-- **Slide 2:** the **WHAT IF?** button (top right) changes n, s or confidence (90/95/99%) and recalculates every step live. Use it if the teacher asks "what if n were bigger?" Press *Reset to our question* afterwards.
-- **Slide 3:** the **Run 100 / Run 1,000** buttons rerun the simulation.
-
-For submission, use `Group5_CI_t_Slides.pdf` (the same 3 slides, fully built).
-
-## Who says what (suggested split, about 5 minutes)
-
-### Slide 1: Concept (Swayam)
-1. We want the average monthly spend of all customers (μ), but we can't ask everyone.
-2. We sample 12 customers: x̄ = ₹1,500, s = ₹300. σ for the whole population is **unknown**.
-3. Estimating spread from only 12 people adds uncertainty, so we use **t**, which has fatter tails than z, giving a wider, honest interval.
-4. Formula: **x̄ ± t(α/2, n−1) × s/√n**. x̄ is the centre, s/√n is the standard error, t* is the safety multiplier.
-5. As n grows, t* shrinks toward z: n = 3 gives 4.303, n = 12 gives 2.201, n = 100 gives 1.984.
-6. Use t when σ is unknown, the sample is random, and the population is roughly normal (or n is large).
-
-### Slide 2: Worked example (Vritee)
-1. df = n − 1 = **11**
-2. t* = t(0.025, 11) = **2.201**. Excel: `=T.INV.2T(0.05,11)`
-3. SE = 300/√12 = **86.60**
-4. ME = 2.201 × 86.60 = **190.61**. Excel: `=CONFIDENCE.T(0.05,300,12)`
-5. CI = 1,500 ± 190.61 = **(₹1,309.39, ₹1,690.61)**
-6. With z by mistake: 1,500 ± 1.96 × 86.60 = (₹1,330.26, ₹1,669.74). That's too narrow: real confidence is only **92.4%**, not 95%.
-7. **Business conclusion:** We are 95% confident the average customer spends ₹1,309 to ₹1,691 a month, so plan prices, stock and offers around ₹1,500, not ₹1,700+.
-
-### Slide 3: Exam tip (Lakshya)
-1. Common mistake: seeing "95%" and writing 1.96 automatically. 1.96 is z, valid only when σ is known.
-2. Ask first: **Do I know σ?** Yes means z. No means t with df = n − 1.
-3. Traps: df = n − 1 (not n); SE = s/√n (not s/n).
-4. Simulation: across 1,000 samples, t intervals catch μ **95.0%** of the time and z intervals only **92.3%**. That is what goes wrong with z.
-
-## Likely teacher questions (5 marks)
-
-| Question | Answer |
-|---|---|
-| Why t, not z? | σ is unknown; s from 12 people adds uncertainty; t's fatter tails cover it. |
-| Why df = n − 1? | One degree of freedom is used up estimating x̄ before computing s. 12 − 1 = 11. |
-| What goes wrong with z? | (₹1,330, ₹1,670) is too narrow. Real confidence is ~92.4%, so we would be over-confident. |
-| What happens as n increases? | t* → 1.96 (z). With large n, s estimates σ well. |
-| Interpret the CI | If we repeated sampling many times, 95% of intervals built this way would contain μ. We are 95% confident μ is between ₹1,309 and ₹1,691. |
-| Is it "95% chance μ is in the interval"? | Not exactly. μ is fixed; the 95% describes the method, not this one interval. |
-| Assumptions? | Random, independent sample; population roughly normal (since n = 12 < 30); σ unknown. |
-| 99% CI? | t* = 3.106, ME = 268.97, giving (₹1,231.03, ₹1,768.97). Wider. |
-| 90% CI? | t* = 1.796, ME = 155.53, giving (₹1,344.47, ₹1,655.53). Narrower. |
-| How to make it narrower? | Bigger n (costs money), lower confidence (more risk), less variability. |
+**Key numbers:** df = 11 · t* = 2.201 · SE = 86.60 · ME = 190.61 · **CI = (₹1,309.39, ₹1,690.61)**
